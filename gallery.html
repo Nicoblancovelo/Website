@@ -1,108 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>Nico Blanco-Velo</title>
-  <style>
-    :root { color-scheme: light; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #fff;
-      color: #1d1d1d;
-      font-family: "Times New Roman", Times, serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    main {
-      width: min(100% - 36px, 1040px);
-      min-height: 100vh;
-      margin: 0 auto;
-      padding: clamp(32px, 7vh, 68px) 0 32px;
-    }
-      
-    h1 {
-    margin: 0 0 32px;
-    text-align: center;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 30px;
-    font-weight: bold;
-    letter-spacing: normal;
-    text-transform: none;
-    }
-    figure { margin: 0; }
-    .image-frame {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 160px;
-    }
-    img {
-      display: block;
-      max-width: 100%;
-      max-height: 68vh;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-    }
-    figcaption {
-      max-width: 750px;
-      margin: 22px auto 0;
-      text-align: center;
-      font-size: 14px;
-      line-height: 1.65;
-      white-space: pre-line;
-    }
-    .controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 750px;
-      margin: 28px auto 0;
-    }
-    button {
-      border: 0;
-      background: none;
-      color: inherit;
-      padding: 8px 0;
-      font: inherit;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 4px; }
-    button:focus-visible { outline: 2px solid; outline-offset: 4px; }
-    button:disabled { opacity: 0.25; cursor: default; }
-    .status { text-align: center; color: #666; padding: 48px 0; font-size: 14px; }
-    [hidden] { display: none !important; }
-    @media (max-width: 600px) {
-      img { max-height: 62vh; }
-      figcaption { margin-top: 16px; }
-      .controls { margin-top: 18px; }
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <!-- Change "Your Name" here and in the <title> above. -->
-   <h1><a href="/">Nico Blanco-Velo</a></h1>
-
-    <p id="status" class="status" role="status">Loading photographs…</p>
-
-    <section id="gallery" hidden aria-label="Photo gallery">
-      <figure>
-        <div class="image-frame">
-          <img id="photo" alt="" decoding="async">
-        </div>
-        <figcaption id="caption"></figcaption>
-      </figure>
-      <nav id="controls" class="controls" aria-label="Gallery navigation">
-        <button id="previous" type="button" aria-label="Older photograph">← Previous</button>
-        <button id="next" type="button" aria-label="Newer photograph">Next →</button>
-      </nav>
-    </section>
-  </main>
-  <script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Photographs by Nico Blanco-Velo."><title>Photography — Nico Blanco-Velo</title><link rel="stylesheet" href="portfolio.css"></head><body><div class="site-shell"><header class="site-top"><a class="site-mark" href="index.html">Nico Blanco-Velo</a><nav class="site-nav" aria-label="Main navigation"><a href="index.html#work">Work</a><a href="gallery.html" aria-current="page">Photography</a><a href="About.html">About</a><a href="mailto:NicoBlancoVelo@gmail.com">Contact</a></nav></header><main><header class="page-header"><p class="eyebrow">Photo journal / Ongoing</p><h1 class="page-title">Photography</h1><div class="page-subtitle"><p>One photograph at a time. Newest first.</p><p>Selected photographs</p></div></header><section class="gallery-display" aria-label="Photograph viewer"><p id="status" class="gallery-status" role="status">Loading photographs…</p><div id="gallery" hidden><figure><div class="gallery-image-frame"><img id="photo" alt="" decoding="async"></div><figcaption id="caption" class="gallery-caption"></figcaption></figure><nav id="controls" class="gallery-controls" aria-label="Gallery navigation"><button id="previous" type="button" aria-label="Older photograph">← Previous</button><span id="photo-count" class="count" aria-live="polite"></span><button id="next" type="button" aria-label="Newer photograph">Next →</button></nav></div></section></main><footer class="page-footer"><p>© Nico Blanco-Velo</p><a href="index.html">Back to work ↗</a></footer></div><script>
     (() => {
       const githubBase =
   'https://raw.githubusercontent.com/Nicoblancovelo/Website/main/';
@@ -113,6 +9,7 @@
       const controls = document.getElementById('controls');
       const previous = document.getElementById('previous');
       const next = document.getElementById('next');
+      const photoCount = document.getElementById('photo-count');
       let photographs = [];
       let current = 0;
 
@@ -125,6 +22,7 @@
   : githubBase + item.image.replace(/^\/+/, '');
         photo.alt = item.caption || `Photograph ${current + 1}`;
         caption.textContent = item.caption || '';
+        photoCount.textContent = `${current + 1} / ${photographs.length}`;
         previous.disabled = current === photographs.length - 1;
         next.disabled = current === 0;
       }
@@ -132,7 +30,7 @@
       previous.addEventListener('click', () => showPhotograph(current + 1));
       next.addEventListener('click', () => showPhotograph(current - 1));
       document.addEventListener('keydown', (event) => {
-        if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select')) return;
+        if (event.altKey || event.ctrlKey || event.metaKey || (event.target instanceof Element && event.target.closest('input, textarea, select'))) return;
         if (event.key === 'ArrowLeft') showPhotograph(current + 1);
         if (event.key === 'ArrowRight') showPhotograph(current - 1);
       });
@@ -164,6 +62,4 @@ photographs = (Array.isArray(data.photos) ? data.photos : [])
           console.error('Gallery loading error:', error);
         });
     })();
-  </script>
-</body>
-</html>
+  </script></body></html>
